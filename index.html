@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title> Second Look — Digital Resilience</title>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="arcade.css">
+    <link rel="stylesheet" href="world.css">
+    <link rel="stylesheet" href="learn.css">
+    <script defer src="learn.js"></script>
+  </head>
+  <body>
+    <header>
+      <span class="brand">
+        <img src="icon5.svg" alt="">Second Look</span>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#arcade">Arcade</a>
+        <a href="#notice">Notice</a>
+        <a href="#guide">Field guide</a>
+        <a href="watch.html">Safety Watch</a>
+        <button id="loginReplay">Sign in</button>
+      </nav>
+    </header>
+    <main>
+      <section class="vista camp" id="home">
+        <small>Second Look Arcade</small>
+        <h1>Your move.<br>
+          <em>Play it safe.</em>
+        </h1>
+        <p>Practise spotting scams, protecting your privacy and helping friends online. Earn 50 XP for every safe choice.</p>
+        <a class="launch" href="#arcade">Pick a mission ↓</a>
+      </section>
+      <section class="opening">
+        <div>
+          <small id="featured-sender">Opening challenge</small>
+          <h2 id="featured-text">What would you do?</h2>
+        </div>
+        <div id="opening-choices"></div>
+      </section>
+      <section class="section" id="arcade">
+        <small>Training arcade</small>
+        <h2>Pick your mission.</h2>
+        <p id="scoreboard" aria-live="polite"></p>
+        <div class="cards" id="cards"></div>
+        <button id="shuffle" class="card">
+          <small>Mixed challenge</small>
+          <strong>Inbox shuffle</strong>
+          <span>Play 5 messages</span>
+        </button>
+      </section>
+      <section id="notice" class="notice" aria-labelledby="notice-title">
+        <div class="notice-head vista beacon">
+          <small>Student awareness notice</small>
+          <h2 id="notice-title">Before you tap “confirm”</h2>
+          <p>Check the request, verify the sender, and recover if you already responded.</p>
+        </div>
+        <details class="read-notice">
+          <summary>Read the full safety notice</summary>
+          <div class="notice-body">
+            <article class="pause">
+              <h3>Pause when the request changes</h3>
+              <p>
+                <mark>Read what you’re being asked to hand over.</mark> Voting for a team should never require an account recovery code. Read the original code notification yourself. If it says “password reset” or “new sign-in,” that is the action you would be authorising.</p>
+              <p>Watch for a second request after a harmless first one. A free ticket suddenly needs a deposit. A parcel update leads to a card form. A friend asking for homework switches to asking for a screenshot of your account settings.</p>
+            </article>
+            <article class="verify">
+              <h3>Verify through a route you choose</h3>
+              <p>
+                <mark>Contact the person who can confirm the story.</mark> Call your teammate on the number already saved in your contacts. For a tournament, open the organiser’s usual page yourself and look for the voting announcement. Replying in the same chat only reaches whoever currently controls it.</p>
+              <p>For a forwarded notice, find the original, check its date and read the whole announcement. If you can’t confirm it yet, a useful reply is “I’ll check with the organiser before I pass this on.”</p>
+            </article>
+            <article class="recover">
+              <h3>Already acted? Start here</h3>
+              <dl>
+                <dt>
+                  <mark>I opened the link.</mark>
+                </dt>
+                <dd>Close the page. If you need to check the claim, open the service yourself. Tell a trusted adult or school IT contact if a file downloaded or you installed something.</dd>
+                <dt>
+                  <mark>I entered a password or shared a code.</mark>
+                </dt>
+                <dd>Open the official app, change the exposed password, review recovery details and sign out unfamiliar sessions. Change that password anywhere else you reused it. If you’ve lost access, use the service’s account recovery process.</dd>
+                <dt>
+                  <mark>I sent money or card details.</mark>
+                </dt>
+                <dd>Tell a trusted adult promptly. Contact your bank or payment provider through its official app or the number on the card. Explain what you shared and ask what can be blocked or disputed. Keep the receipt and original message.</dd>
+                <dt>
+                  <mark>I forwarded the message.</mark>
+                </dt>
+                <dd>Correct it in the same group so the same people see it. Say which message to ignore and where to check the real announcement. Report the original using the platform’s report menu.</dd>
+              </dl>
+            </article>
+            <p class="notice-foot">For a situation-specific walkthrough, open the <a href="#guide">Field guide</a>. For more on suspicious links, see the <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">FTC phishing guide</a>.</p>
+          </div>
+        </details>
+      </section>
+      <section class="section" id="guide">
+        <div class="vista guide">
+          <small>Field guide</small>
+          <h2>What happened?</h2>
+          <p>Find your situation, follow three steps and try a practice round.</p>
+        </div>
+        <div class="lookup">
+          <label>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="7"></circle>
+              <path d="m15 15 6 6"></path>
+            </svg>
+            <input type="search" id="lookup" aria-label="Search the field guide" placeholder="Search by issue or keyword" autocomplete="off">
+          </label>
+          <span id="matches" role="status"></span>
+        </div>
+        <div id="empty" hidden>No matches. Try another word or <button id="resetSearch">show everything</button>.</div>
+        <details class="walk" id="help-0" data-key="fake news misinformation rumours rumor">
+          <summary>
+            <img src="icon0.svg" alt="">
+            <span>
+              <small>Verification</small>A school announcement looks suspicious</span>
+          </summary>
+          <div class="steps">
+            <p>
+              <em>A forwarded screenshot says the debate registration deadline has moved. The screenshot has a crest and no date.</em>
+            </p>
+            <ol>
+              <li>
+                <strong>Look for the original notice</strong>
+                <br>Open the school’s usual noticeboard or class portal yourself. Compare the date, class and exact wording.</li>
+              <li>
+                <strong>If the notice is missing</strong>
+                <br>Ask a teacher through your usual channel. While you wait, tell the group “I’m checking whether this is current.”</li>
+              <li>
+                <strong>Already shared it?</strong>
+                <br>Reply in the same thread with the correction and its source so the same people see it.</li>
+            </ol>
+            <button data-mission="0">Practise · Spot the trick</button>
+          </div>
+        </details>
+        <details class="walk" id="help-1" data-key="bullying harassment cyberbullying">
+          <summary>
+            <img src="icon1.svg" alt="">
+            <span>
+              <small>Digital kindness</small>Someone is targeting a classmate</span>
+          </summary>
+          <div class="steps">
+            <p>
+              <em>A group is sharing an edited photo of a friend. Even forwarding it to ask for advice gives it another audience.</em>
+            </p>
+            <ol>
+              <li>
+                <strong>Check in privately</strong>
+                <br>Try “I saw the post. Are you okay? Would you like help reporting it?” Let your friend choose what support feels right.</li>
+              <li>
+                <strong>Report the original</strong>
+                <br>Use the report menu on the post. Note the account, time and link for a trusted adult without redistributing the image.</li>
+              <li>
+                <strong>If you joined in</strong>
+                <br>Remove your contribution where possible. Apologise privately and ask the group to stop sharing it.</li>
+            </ol>
+            <button data-mission="1">Practise · Back a friend</button>
+          </div>
+        </details>
+        <details class="walk" id="help-2" data-key="focus distraction scrolling screen time">
+          <summary>
+            <img src="icon2.svg" alt="">
+            <span>
+              <small>Screen habits</small>Notifications keep pulling me back</span>
+          </summary>
+          <div class="steps">
+            <p>
+              <em>You open one ping during revision and spend ten minutes catching up.</em>
+            </p>
+            <ol>
+              <li>
+                <strong>Pick one boundary</strong>
+                <br>Mute the busiest group for one study block. Set a time to check messages and leave urgent family contacts available.</li>
+              <li>
+                <strong>Tell your friends</strong>
+                <br>Try “I’m revising until 7. I’ll catch up after that.” Put your phone beyond easy reach for that block.</li>
+              <li>
+                <strong>If the plan slips</strong>
+                <br>Restart with a shorter block. Notice which app interrupted you and adjust that notification first.</li>
+            </ol>
+            <button data-mission="2">Practise · Reclaim your time</button>
+          </div>
+        </details>
+        <details class="walk" id="help-3" data-key="otp password phishing hack">
+          <summary>
+            <img src="icon3.svg" alt="">
+            <span>
+              <small>Account safety</small>A friend asks for my login code</span>
+          </summary>
+          <div class="steps">
+            <p>
+              <em>A familiar profile says “I accidentally sent my code to you. Send it quickly!”</em>
+            </p>
+            <ol>
+              <li>
+                <strong>Keep the code private</strong>
+                <br>Read the message that delivered the code. A sign-in or reset code can give someone access to your account.</li>
+              <li>
+                <strong>Verify separately</strong>
+                <br>Call your friend using a number you already know. Open the service yourself to review account activity.</li>
+              <li>
+                <strong>Already gave out the code?</strong>
+                <br>Use the official app to change your password, sign out unfamiliar sessions and review recovery details. If locked out, use the service’s account recovery page.</li>
+            </ol>
+            <button data-mission="3">Practise · Guard the code</button>
+          </div>
+        </details>
+        <details class="walk" id="help-4" data-key="giveaway fraud scam money">
+          <summary>
+            <img src="icon4.svg" alt="">
+            <span>
+              <small>Scam detection</small>A prize asks me to pay or sign in</span>
+          </summary>
+          <div class="steps">
+            <p>
+              <em>A gaming giveaway says you won, but asks for a gift-card code to release the prize.</em>
+            </p>
+            <ol>
+              <li>
+                <strong>Pause before paying</strong>
+                <br>Leave the message and open the organiser’s official channel directly. Look for the original promotion and its terms.</li>
+              <li>
+                <strong>Check the request</strong>
+                <br>An unexpected fee or demand for a gift-card code is a warning sign. Ask a trusted adult to review it before sending anything.</li>
+              <li>
+                <strong>Already paid?</strong>
+                <br>Keep receipts and the message. Tell a trusted adult and contact the card issuer or payment provider through its official support channel promptly.</li>
+            </ol>
+            <button data-mission="4">Practise · Decode the offer</button>
+          </div>
+        </details>
+        <details class="walk" id="help-5" data-key="permissions data privacy">
+          <summary>
+            <img src="icon5.svg" alt="">
+            <span>
+              <small>Privacy settings</small>An app wants access to my contacts</span>
+          </summary>
+          <div class="steps">
+            <p>
+              <em>A puzzle game asks for your entire address book before you can start playing.</em>
+            </p>
+            <ol>
+              <li>
+                <strong>Check what the feature needs</strong>
+                <br>A solo puzzle can work without knowing who your friends are. Choose “Don’t allow” and try the game.</li>
+              <li>
+                <strong>Share less</strong>
+                <br>If you want to invite one friend, send them an invite link yourself.</li>
+              <li>
+                <strong>Already tapped allow?</strong>
+                <br>Review the app’s permissions in your device settings and turn off access to contacts. Check whether the app has a separate option to delete synced contacts.</li>
+            </ol>
+            <button data-mission="5">Practise · Choose who sees it</button>
+          </div>
+        </details>
+        <details class="walk" id="help-6" data-key="shared device logout gmail">
+          <summary>
+            <img src="icon6.svg" alt="">
+            <span>
+              <small>Device safety</small>I left my email open on a school computer</span>
+          </summary>
+          <div class="steps">
+            <p>
+              <em>You’re on the bus home when you remember closing the tab without signing out.</em>
+            </p>
+            <ol>
+              <li>
+                <strong>Check your signed-in devices</strong>
+                <br>Open your account settings on your own device. Look for the security or sessions section.</li>
+              <li>
+                <strong>End the school session</strong>
+                <br>Find the school computer by browser and sign-in time. Sign it out remotely if the option is available.</li>
+              <li>
+                <strong>Can’t find the session?</strong>
+                <br>Ask the school IT team for help. If someone used your account, tell them what changed and when.</li>
+            </ol>
+            <button data-mission="6">Practise · Secure the device</button>
+          </div>
+        </details>
+        <details class="walk" id="help-7" data-key="scam fraud money">
+          <summary>
+            <img alt="" src="icon4.svg">
+            <span>
+              <small>Payments</small>The amount changed at checkout</span>
+          </summary>
+          <div class="steps">
+            <p>
+              <em>An offer says Rs. 99, but the approval request is for Rs. 9,900. Another offer renews every month.</em>
+            </p>
+            <ol>
+              <li>
+                <strong>Compare the totals</strong>
+                <br>Check the amount, currency and merchant before approving. Decline a request that doesn’t match the offer.</li>
+              <li>
+                <strong>Look for repeat charges</strong>
+                <br>Find the renewal price, billing date and cancellation method before starting a trial.</li>
+              <li>
+                <strong>Already charged?</strong>
+                <br>Keep the offer and receipt. Contact your bank using the number on your card to ask about the transaction.</li>
+            </ol>
+            <button data-mission="4">Practise · Decode the offer</button>
+          </div>
+        </details>
+        <details class="walk" id="help-8" data-key="scam fraud money">
+          <summary>
+            <img alt="" src="icon0.svg">
+            <span>
+              <small>Impersonation</small>Someone claiming to be an official wants money</span>
+          </summary>
+          <div class="steps">
+            <p>
+              <em>A caller demands a transfer to close a case. A text says you must pay a fine through its link.</em>
+            </p>
+            <ol>
+              <li>
+                <strong>Pause the conversation</strong>
+                <br>End the call or close the message. Leave the payment link unopened.</li>
+              <li>
+                <strong>Verify independently</strong>
+                <br>Find the institution’s contact details on its official website. Ask about the claim using that number.</li>
+              <li>
+                <strong>Already sent money?</strong>
+                <br>Contact your bank promptly. Keep the message, phone number and payment record for reporting.</li>
+            </ol>
+            <button data-mission="0">Practise · Spot the trick</button>
+          </div>
+        </details>
+        <a class="cross" href="watch.html">Test yourself in Safety Watch →</a>
+      </section>
+    </main>
+    <footer>
+      <b>Second Look</b>
+    </footer>
+    <dialog id="panel">
+      <button class="close" aria-label="Close scenario">✕</button>
+      <div id="sceneArt" aria-hidden="true"></div>
+      <progress id="round-progress" aria-label="Current question" max="1" value="1"></progress>
+      <small id="topic"></small>
+      <h2 id="title"></h2>
+      <p id="prompt"></p>
+      <div id="answers"></div>
+      <div aria-live="polite" id="feedback"></div>
+    </dialog>
+    <script src="missions.js"></script>
+    <script src="game.js?v=flames"></script>
+    <dialog id="gate" aria-labelledby="gateTitle">
+      <section id="challenge">
+        <img alt="" src="streak.svg">
+        <small>Second Look / Student arcade</small>
+        <h2 id="gateTitle">Save your streak</h2>
+        <p>Sign in with your school account before your first round.</p>
+        <button class="mock">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+            <path d="m3 7 9 6 9-6"></path>
+          </svg>School email</button>
+        <button class="mock">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="11" rx="3"></rect>
+            <path d="M7 10V7a5 5 0 0110 0v3M12 14v3"></path>
+          </svg>Password</button>
+        <button id="attempt">Sign in <span aria-hidden="true">→</span>
+        </button>
+        <button class="guest">Play as a guest</button>
+      </section>
+      <section id="lesson" hidden>
+        <small class="badge">Second Look / Phishing drill</small>
+        <h2 id="verdict"></h2>
+        <p id="explain"></p>
+        <p class="tip">
+          <b>Spot the clue</b>Why would a quiz need your school password? If a link asks you to sign in, check the web address. Open your school portal from a trusted bookmark instead.</p>
+        <p class="privacy">This was a practice round. No email or password was collected.</p>
+        <button id="playNow">Continue to arcade →</button>
+      </section>
+    </dialog>
+    <script src="login.js?v=1ee0e99"></script>
+  </body>
+</html>
